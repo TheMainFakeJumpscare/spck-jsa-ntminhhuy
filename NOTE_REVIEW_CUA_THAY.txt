@@ -1,0 +1,89 @@
+GHI CHÚ REVIEW VÀ BÀN GIAO — READING BOOKS
+
+Mục tiêu: chỉnh UI cơ bản và làm mẫu một trang fetch/render API. Các luồng còn lại để học sinh tự làm theo hướng dẫn. Khi hoàn thiện, dữ liệu sách phải lấy từ API, không duy trì các trang chi tiết tĩnh riêng từng cuốn.
+
+1. FILE ĐÃ REVIEW VÀ SỬA
+
+products.html
+- Thay 6 card viết sẵn bằng khung danh sách, template card và tìm tên/tác giả.
+- Có loading, lỗi/thử lại, link nguồn Open Library và nhãn giá demo.
+- Nạp config.js -> api.js -> products.js; không nối sai sách API vào chi tiết tĩnh cũ.
+
+assets/css/style.css
+- Bổ sung bố cục thanh tìm kiếm, card/nội dung dài, khung form tài khoản và footer trang ngắn.
+- Giữ bảng màu Reading Books, không thêm thiết kế phức tạp.
+
+login.html, register.html
+- Đồng bộ về form Bootstrap + CSS chung, tiếng Việt, label gắn với input, type=email và autocomplete.
+- Giữ các ID email/password/username và script cũ để học sinh tiếp tục logic.
+- Bỏ ghi nhớ/help chưa hoạt động, thêm link về trang chủ và vùng thông báo có aria-live.
+- Giữ tiêu chí mật khẩu đăng ký hiện có, chưa viết hộ toàn bộ validate.
+
+index.html, about.html, contact.html, faq.html, cart.html, checkout.html
+- Bổ sung link Đăng nhập và nhãn truy cập Giỏ hàng trên menu.
+- Nội dung/luồng chính chưa chuyển sang API; trang chủ vẫn dùng card tĩnh.
+
+Các trang chi tiết tĩnh
+- Chỉ đồng bộ menu. Sẽ loại bỏ khi chuyển xong sang một trang chi tiết API dùng chung.
+- Giữ product-detail.html làm khung động sau khi xóa nội dung hardcode.
+- Xóa adventure-detail.html, comic-detail.html, history-detail.html, maths-detail.html, science-detail.html khi hoàn thiện; không cần xử lý tương thích/redirect các URL cũ.
+
+2. FILE MỚI
+
+assets/js/config.js — BASE_URL, SUBJECT, LIMIT, giá demo và nguồn ảnh.
+assets/js/api.js — fetchBooks(), kiểm tra HTTP/mảng works và normalizeBook().
+assets/js/products.js — render/tìm kiếm/loading/lỗi/thử lại với comment BƯỚC và TODO HS.
+assets/images/book-placeholder.svg — ảnh dự phòng trung tính khi không có ảnh bìa.
+HUONG_DAN_BAT_DAU.md — cách chạy, thứ tự đọc/viết và bài tập tiếp theo.
+NOTE_REVIEW_CUA_THAY.txt — ghi chú bàn giao này.
+
+3. ĐÃ ĐỌC NHƯNG CHƯA SỬA LOGIC
+
+assets/js/login.js
+- Đã tìm tài khoản và lưu currentUser nhưng JSON.parse chưa có xử lý dữ liệu hỏng.
+- Đang trim mật khẩu khi đăng nhập trong khi đăng ký giữ nguyên mật khẩu.
+- currentUser đang chứa cả mật khẩu; cần chỉ lưu thông tin phiên cần thiết.
+
+assets/js/register.js
+- Có kiểm tra tên/mật khẩu cơ bản nhưng chưa kiểm tra email trùng hoặc xác nhận mật khẩu.
+- Cần chuẩn hóa email, kiểm tra cấu trúc storage và xử lý lỗi đọc/ghi.
+- Mật khẩu hiện là dữ liệu demo dạng rõ; không dùng mật khẩu thật.
+
+assets/js/main.js
+- Là mẫu TechZone với TODO, selector không khớp nhiều trang Reading Books và hiện không được nạp.
+- Không chỉ gắn script rồi coi giỏ/checkout đã có chức năng; học sinh cần viết đúng theo HTML.
+
+cart.html, checkout.html, contact.html
+- Giỏ/tổng tiền là tĩnh; form chưa có luồng submit/validate thực tế.
+
+4. VIỆC CẦN LÀM TIẾP THEO THỨ TỰ
+
+[ ] Hiểu config -> fetchBooks -> normalizeBook -> renderBooks -> createBookCard.
+[ ] Tự thêm sắp xếp tên, lọc năm và chọn chủ đề sách.
+[ ] Viết fetchBookById(), một trang chi tiết dùng chung theo ID và xử lý dữ liệu description/ảnh/tác giả khác cấu trúc catalog.
+[ ] Render sách nổi bật trên trang chủ bằng cùng nguồn API.
+[ ] Loại bỏ dữ liệu sách hardcode và các trang chi tiết tĩnh khi thay xong; không duy trì URL cũ.
+[ ] Làm giỏ localStorage theo ID + quantity, badge, tăng/giảm/xóa và tổng tiền.
+[ ] Giá/giới hạn mua là quy tắc demo tự đặt, không phải dữ liệu tồn kho hoặc giá bán từ Open Library.
+[ ] Validate checkout/liên hệ, xử lý giỏ trống và xác nhận đặt hàng demo.
+[ ] Hoàn thiện đăng ký/đăng nhập/đăng xuất, kiểm tra storage và render tên an toàn.
+[ ] Dọn main.js/CSS tài khoản cũ không dùng, kiểm tra desktop/mobile, lỗi mạng và Console.
+
+5. LƯU Ý
+
+- Nguồn công khai: Open Library Subjects API, không cần API key cho GET mẫu.
+- Giá 149.000đ chỉ là minh họa, cấu hình tại DEMO_PRICE; API không có giá bán/tồn kho shop.
+- Link Xem nguồn mở website Open Library; không có nghĩa trang chi tiết nội bộ đã hoàn thiện.
+- Không tạo backend/API local giả thay cho nguồn sách Internet.
+- Đọc HUONG_DAN_BAT_DAU.md trước, làm từng ưu tiên rồi chạy thử.
+
+6. PHẦN ĐÃ KIỂM TRA
+
+- Endpoint Open Library trả HTTP 200, có mảng works và CORS cho GET, không dùng API key.
+- Cú pháp ba file JS mới hợp lệ.
+- Kiểm tra DOM mô phỏng với JSON thực: render card, tên/tác giả, link nguồn và loading.
+- Kiểm tra tìm tác giả không phân biệt hoa thường, không có kết quả, lỗi mạng, nút thử lại, sai cấu trúc và HTTP 500.
+- Tên sách được đưa lên dưới dạng text; thiếu ảnh/tác giả có giá trị dự phòng.
+- Form tài khoản giữ ID/nút submit và có label trỏ đúng input.
+- Rà đường dẫn nội bộ HTML: không có tham chiếu file cục bộ bị thiếu.
+- Chưa kiểm tra trực quan trên trình duyệt; học sinh cần kiểm tra mobile/desktop và toàn bộ các luồng trước khi nộp.

@@ -1,0 +1,204 @@
+:root {
+  --primary: #2f6f73;
+  --primary-dark: #214f52;
+  --ink: #1f2933;
+  --muted: #667085;
+  --paper: #f7f3ea;
+  --soft: #fbfaf6;
+  --line: #e5ded1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--soft);
+}
+
+a { text-decoration: none; }
+.text-primary { color: var(--primary) !important; }
+
+.btn-primary {
+  --bs-btn-bg: var(--primary);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-bg: var(--primary-dark);
+  --bs-btn-hover-border-color: var(--primary-dark);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--primary);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-bg: var(--primary);
+  --bs-btn-hover-border-color: var(--primary);
+}
+
+.site-nav {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  color: var(--primary-dark);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-weight: 500;
+  padding: .45rem .7rem;
+  border-radius: .5rem;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary-dark);
+  background: #eef6f4;
+}
+
+.cart-link { border: 1px solid var(--line); }
+
+.hero-section {
+  background: linear-gradient(135deg, #f1eadb, #ffffff);
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-image {
+  max-height: 390px;
+  object-fit: contain;
+  border-radius: .75rem;
+  box-shadow: 0 18px 40px rgba(31, 41, 51, .14);
+}
+
+.page-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-heading {
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+.product-card,
+.feature-card,
+.summary-card,
+.form-card,
+.faq-box {
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(31, 41, 51, .07);
+}
+
+.product-card {
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 35px rgba(31, 41, 51, .12);
+}
+
+.product-img-wrapper {
+  height: 260px;
+  padding: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3efe5;
+}
+
+.product-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.price {
+  color: #c2410c;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.detail-image-box {
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: #f3efe5;
+  text-align: center;
+}
+
+.detail-image-box img {
+  max-height: 430px;
+  object-fit: contain;
+}
+
+.book-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin: 1.25rem 0;
+}
+
+.book-meta span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .45rem .8rem;
+  background: #fff;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.cta-section { background: var(--primary); }
+
+.site-footer {
+  background: #243536;
+  color: #fff;
+}
+
+.site-footer a { color: #d8e3df; }
+.site-footer a:hover { color: #fff; }
+
+.cart-thumb {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  padding: .5rem;
+  border-radius: .5rem;
+  background: var(--paper);
+}
+
+@media (max-width: 767.98px) {
+  .site-nav .container,
+  .nav-links {
+    justify-content: center !important;
+  }
+
+  .hero-section {
+    min-height: auto;
+    text-align: center;
+  }
+
+  .hero-section .d-flex { justify-content: center; }
+  .hero-image { max-height: 280px; }
+  .product-img-wrapper { height: 220px; }
+}
+
+/* UI khởi đầu: giữ bảng màu Reading Books, bố cục đơn giản và dễ đọc. */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+.catalog-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem; }
+.catalog-search { flex: 1 1 260px; max-width: 450px; }
+.book-title, .book-author, .book-year { overflow-wrap: anywhere; }
+.book-title { line-height: 1.5; }
+[hidden] { display: none !important; }
+.auth-card { max-width: 440px; margin-inline: auto; }
+.auth-note { font-size: .875rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .product-card { transition: none; } }
