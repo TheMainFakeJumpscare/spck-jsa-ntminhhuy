@@ -15,83 +15,83 @@
 
 <body>
     <nav class="site-nav shadow-sm sticky-top">
-        <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3 py-3"><a class="brand"
-                href="index.html"><i class="fa-solid fa-book-open me-2"></i>Reading Books</a>
-            <div class="nav-links d-flex flex-wrap align-items-center gap-2"><a class="active" href="index.html">Trang
-                    chủ</a><a href="products.html">Sản phẩm</a><a href="about.html">Giới thiệu</a><a
-                    href="contact.html">Liên hệ</a><a href="faq.html">FAQ</a><a href="login.html">Đăng nhập</a><a
-                    class="cart-link" href="cart.html" aria-label="Giỏ hàng"><i
-                        class="fa-solid fa-cart-shopping"></i></a></div>
+        <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
+            <a class="brand" href="index.html"><i class="fa-solid fa-book-open me-2"></i>Reading Books</a>
+            <div class="nav-links d-flex flex-wrap align-items-center gap-2">
+                <a class="active" href="index.html">Trang chủ</a>
+                <a href="products.html">Sản phẩm</a>
+                <a href="about.html">Giới thiệu</a>
+                <a href="contact.html">Liên hệ</a>
+                <a href="faq.html">FAQ</a>
+                <a href="login.html">Đăng nhập</a>
+                <a class="cart-link" href="cart.html" aria-label="Giỏ hàng"><i class="fa-solid fa-cart-shopping"></i></a>
+            </div>
         </div>
     </nav>
+
     <main>
         <section class="hero-section">
             <div class="container py-5">
                 <div class="row align-items-center g-5">
-                    <div class="col-lg-6"><span class="badge rounded-pill text-bg-primary mb-3">Sách hay mỗi ngày</span>
+                    <div class="col-lg-6">
+                        <span class="badge rounded-pill text-bg-primary mb-3">Sách hay mỗi ngày</span>
                         <h1 class="display-5 fw-bold">Khám phá thế giới qua từng trang sách</h1>
-                        <p class="lead text-secondary">Reading Books mang đến các đầu sách cơ bản, dễ chọn, phù hợp cho
-                            học tập, giải trí và rèn luyện thói quen đọc.</p>
-                        <div class="d-flex flex-wrap gap-3"><a class="btn btn-primary btn-lg" href="products.html">Xem
-                                sách</a><a class="btn btn-outline-primary btn-lg" href="about.html">Về cửa hàng</a>
+                        <p class="lead text-secondary">Reading Books mang đến các đầu sách cơ bản, dễ chọn, phù hợp cho học tập, giải trí và rèn luyện thói quen đọc.</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a class="btn btn-primary btn-lg" href="products.html">Xem sách</a>
+                            <a class="btn btn-outline-primary btn-lg" href="about.html">Về cửa hàng</a>
                         </div>
                     </div>
-                    <div class="col-lg-6 text-center"><img src="assets/images1/science book.jpg"
-                            class="img-fluid hero-image" alt="Sách khoa học"></div>
+                    <div class="col-lg-6 text-center">
+                        <img src="assets/images1/science book.jpg" class="img-fluid hero-image" alt="Sách khoa học">
+                    </div>
                 </div>
             </div>
         </section>
+
         <section class="py-5">
             <div class="container">
-                <div class="section-heading text-center mb-5">
+                <div class="section-heading text-center mb-4">
                     <p class="text-primary fw-semibold mb-2">SÁCH NỔI BẬT</p>
                     <h2 class="fw-bold">Chọn cuốn sách bạn muốn đọc</h2>
-                    <p class="text-secondary">Mỗi sản phẩm đều có trang chi tiết riêng.</p>
+                    <p class="text-secondary mb-0">Lấy trực tiếp từ danh sách sách API (Open Library), đồng bộ với trang Sản phẩm.</p>
                 </div>
-                <div class="row g-4">
-                    <div class="col-md-4">
-                        <article class="card product-card h-100">
-                            <div class="product-img-wrapper"><img src="assets/images1/horror book.jpg"
-                                    class="product-image" alt="Horror Book"></div>
-                            <div class="card-body d-flex flex-column">
-                                <h3 class="h5">Horror Book</h3>
-                                <p class="price">149.000đ</p><a class="btn btn-outline-primary mt-auto"
-                                    href="product-detail.html">Xem chi tiết</a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-md-4">
-                        <article class="card product-card h-100">
-                            <div class="product-img-wrapper"><img src="assets/images1/adventure book.jpg"
-                                    class="product-image" alt="Adventure Book"></div>
-                            <div class="card-body d-flex flex-column">
-                                <h3 class="h5">Adventure Book</h3>
-                                <p class="price">159.000đ</p><a class="btn btn-outline-primary mt-auto"
-                                    href="adventure-detail.html">Xem chi tiết</a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-md-4">
-                        <article class="card product-card h-100">
-                            <div class="product-img-wrapper"><img src="assets/images1/comic.jpg" class="product-image"
-                                    alt="Comic Book"></div>
-                            <div class="card-body d-flex flex-column">
-                                <h3 class="h5">Comic Book</h3>
-                                <p class="price">99.000đ</p><a class="btn btn-outline-primary mt-auto"
-                                    href="comic-detail.html">Xem chi tiết</a>
-                            </div>
-                        </article>
-                    </div>
+
+                <div class="text-center mb-4">
+                    <p id="featured-status" class="text-secondary mb-2" role="status" aria-live="polite">Đang chuẩn bị tải sách nổi bật...</p>
+                    <button id="retry-featured" type="button" class="btn btn-outline-primary btn-sm" hidden>Thử lại</button>
                 </div>
+
+                <div id="featured-books" class="row g-4" aria-busy="true"></div>
+                <noscript><p class="alert alert-warning mt-3">Hãy bật JavaScript để xem danh sách sách nổi bật.</p></noscript>
             </div>
         </section>
+
+        <template id="featured-card-template">
+            <div class="col-md-4 featured-item">
+                <article class="card product-card h-100">
+                    <div class="product-img-wrapper">
+                        <img class="product-image" alt="" loading="lazy">
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h3 class="h5 fw-bold featured-title"></h3>
+                        <p class="small text-secondary mb-1 featured-author"></p>
+                        <p class="small text-secondary mb-2 featured-year"></p>
+                        <p class="price mt-auto mb-3 featured-price"></p>
+                        <a class="btn btn-outline-primary featured-source" target="_blank" rel="noopener">Xem nguồn Open Library ↗</a>
+                    </div>
+                </article>
+            </div>
+        </template>
+
         <section class="cta-section py-5 text-center text-white">
             <div class="container">
-                <h2 class="fw-bold mb-3">Sẵn sàng chọn cuốn sách yêu thích?</h2><a href="products.html"
-                    class="btn btn-light btn-lg text-primary fw-bold">Mua sách ngay</a>
+                <h2 class="fw-bold mb-3">Sẵn sàng chọn cuốn sách yêu thích?</h2>
+                <a href="products.html" class="btn btn-light btn-lg text-primary fw-bold">Mua sách ngay</a>
             </div>
         </section>
     </main>
+
     <footer class="site-footer py-5">
         <div class="container">
             <div class="row g-4">
@@ -100,20 +100,29 @@
                     <p class="mb-0">Website bán sách cơ bản dùng HTML, CSS và Bootstrap.</p>
                 </div>
                 <div class="col-6 col-md-3">
-                    <h5>Liên kết</h5><a href="products.html">Sản phẩm</a><br><a href="about.html">Giới thiệu</a><br><a
-                        href="contact.html">Liên hệ</a>
+                    <h5>Liên kết</h5>
+                    <a href="products.html">Sản phẩm</a><br>
+                    <a href="about.html">Giới thiệu</a><br>
+                    <a href="contact.html">Liên hệ</a>
                 </div>
                 <div class="col-6 col-md-4">
                     <h5>Mạng xã hội</h5>
-                    <div class="d-flex gap-3 fs-4"><a href="#"><i class="fa-brands fa-facebook"></i></a><a href="#"><i
-                                class="fa-brands fa-instagram"></i></a><a href="#"><i
-                                class="fa-brands fa-youtube"></i></a></div>
+                    <div class="d-flex gap-3 fs-4">
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
                 </div>
             </div>
             <hr class="border-secondary my-4">
             <p class="small mb-0">© 2026 Reading Books. Dùng cho mục đích học tập.</p>
         </div>
     </footer>
+
+    <!-- Đúng thứ tự: config -> api -> home -->
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/home.js" defer></script>
 </body>
 
 </html>

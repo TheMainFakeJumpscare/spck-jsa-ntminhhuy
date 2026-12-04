@@ -16,26 +16,123 @@
     <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
       <a class="brand" href="index.html"><i class="fa-solid fa-book-open me-2"></i>Reading Books</a>
       <div class="nav-links d-flex flex-wrap align-items-center gap-2">
-        <a href="index.html">Trang chủ</a><a class="active" href="products.html">Sản phẩm</a><a href="about.html">Giới thiệu</a><a href="contact.html">Liên hệ</a><a href="faq.html">FAQ</a><a href="login.html">Đăng nhập</a><a class="cart-link" href="cart.html" aria-label="Giỏ hàng"><i class="fa-solid fa-cart-shopping"></i></a>
+        <a href="index.html">Trang chủ</a>
+        <a class="active" href="products.html">Sản phẩm</a>
+        <a href="about.html">Giới thiệu</a>
+        <a href="contact.html">Liên hệ</a>
+        <a href="faq.html">FAQ</a>
+        <a href="login.html">Đăng nhập</a>
+        <a class="cart-link" href="cart.html" aria-label="Giỏ hàng"><i class="fa-solid fa-cart-shopping"></i></a>
       </div>
     </div>
   </nav>
-    <main>
-    <section class="page-header py-5"><div class="container"><p class="text-primary fw-semibold mb-2">READING BOOKS / KHÁM PHÁ</p><h1 class="fw-bold">Tìm cuốn sách tiếp theo</h1><p class="text-secondary mb-0">Khám phá tiểu thuyết và những tác giả từ thư viện thế giới.</p></div></section>
-    <section class="py-5"><div class="container">
-      <div class="catalog-toolbar mb-4"><div class="catalog-search"><label for="book-search" class="form-label fw-semibold">Tên sách hoặc tác giả</label><input id="book-search" type="search" class="form-control" placeholder="Ví dụ: Alice, Jane Austen..." maxlength="100" disabled></div><p class="small text-secondary mb-0">Dữ liệu và ảnh bìa: <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>.<br>Giá bán 149.000đ là giá demo, không lấy từ API.</p></div>
-      <p id="book-status" class="text-secondary mb-3" role="status" aria-live="polite">Đang chuẩn bị tải sách...</p>
-      <button id="retry-books" type="button" class="btn btn-outline-primary mb-3" hidden>Thử lại</button>
-      <div id="book-list" class="row g-4" aria-busy="true"></div>
-      <noscript><p class="alert alert-warning">Hãy bật JavaScript để xem danh sách sách.</p></noscript>
-    </div></section>
+
+  <main>
+    <section class="page-header py-5">
+      <div class="container">
+        <p class="text-primary fw-semibold mb-2">READING BOOKS / KHÁM PHÁ</p>
+        <h1 class="fw-bold">Tìm cuốn sách tiếp theo</h1>
+        <p class="text-secondary mb-0">Khám phá tiểu thuyết và những tác giả từ thư viện thế giới (kèm bổ sung 2 sách 1600–1900 từ API).</p>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="catalog-toolbar d-flex flex-wrap align-items-end gap-3 mb-4">
+          <div class="catalog-search flex-grow-1">
+            <label for="book-search" class="form-label fw-semibold">Tên sách hoặc tác giả</label>
+            <input id="book-search" type="search" class="form-control" placeholder="Ví dụ: Alice, Jane Austen..." maxlength="100" disabled>
+          </div>
+
+          <div>
+            <label for="book-year-filter" class="form-label fw-semibold">Lọc theo năm</label>
+            <select id="book-year-filter" class="form-select" disabled>
+              <option value="all" selected>Tất cả năm</option>
+              <option value="1600-1650">1600 – 1650</option>
+              <option value="1651-1700">1651 – 1700</option>
+              <option value="1701-1750">1701 – 1750</option>
+              <option value="1751-1800">1751 – 1800</option>
+              <option value="1801-1850">1801 – 1850</option>
+              <option value="1851-1900">1851 – 1900</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="book-sort" class="form-label fw-semibold">Sắp xếp</label>
+            <select id="book-sort" class="form-select" disabled>
+              <option value="default" selected>Mặc định</option>
+              <option value="title-asc">Tên sách: A – Z</option>
+              <option value="title-desc">Tên sách: Z – A</option>
+              <option value="year-asc">Năm xuất bản: Cũ nhất → Mới nhất</option>
+              <option value="year-desc">Năm xuất bản: Mới nhất → Cũ nhất</option>
+            </select>
+          </div>
+
+          <p class="small text-secondary mb-0 w-100">
+            Dữ liệu và ảnh bìa: <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>.
+            Giá bán 149.000đ là giá demo, không lấy từ API.
+          </p>
+        </div>
+
+        <p id="book-status" class="text-secondary mb-3" role="status" aria-live="polite">Đang chuẩn bị tải sách...</p>
+        <button id="retry-books" type="button" class="btn btn-outline-primary mb-3" hidden>Thử lại</button>
+        <div id="book-list" class="row g-4" aria-busy="true"></div>
+        <noscript><p class="alert alert-warning">Hãy bật JavaScript để xem danh sách sách.</p></noscript>
+      </div>
+    </section>
+
     <!-- Khung ẩn: JS sao chép template cho từng object sách. -->
-    <template id="book-card-template"><div class="col-sm-6 col-lg-4 col-xl-3 book-item"><article class="card product-card h-100"><div class="product-img-wrapper"><img class="product-image" alt="" loading="lazy"></div><div class="card-body d-flex flex-column"><h2 class="book-title h6 fw-bold"></h2><p class="book-author small text-secondary"></p><p class="book-year small text-secondary"></p><p class="book-price price mt-auto mb-1"></p><p class="small text-secondary">Giá demo</p><a class="book-source btn btn-outline-primary" target="_blank" rel="noopener">Xem nguồn Open Library ↗</a><!-- TODO HS: Thêm nút chi tiết nội bộ sau khi làm fetchBookById(). --></div></article></div></template>
+    <template id="book-card-template">
+      <div class="col-sm-6 col-lg-4 col-xl-3 book-item">
+        <article class="card product-card h-100">
+          <div class="product-img-wrapper">
+            <img class="product-image" alt="" loading="lazy">
+          </div>
+          <div class="card-body d-flex flex-column">
+            <span class="badge text-bg-secondary align-self-start mb-2 book-extra-badge" hidden>Bổ sung 1600–1900 từ API</span>
+            <h2 class="book-title h6 fw-bold"></h2>
+            <p class="book-author small text-secondary"></p>
+            <p class="book-year small text-secondary"></p>
+            <p class="book-price price mt-auto mb-1"></p>
+            <p class="small text-secondary">Giá demo</p>
+            <a class="book-source btn btn-outline-primary" target="_blank" rel="noopener">Xem nguồn Open Library ↗</a>
+            <!-- TODO HS: Thêm nút chi tiết nội bộ sau khi làm fetchBookById(). -->
+          </div>
+        </article>
+      </div>
+    </template>
   </main>
-  <footer class="site-footer py-5"><div class="container"><div class="row g-4"><div class="col-md-5"><h4><i class="fa-solid fa-book-open me-2"></i>Reading Books</h4><p class="mb-0">Website bán sách cơ bản dùng HTML, CSS và Bootstrap.</p></div><div class="col-6 col-md-3"><h5>Liên kết</h5><a href="products.html">Sản phẩm</a><br><a href="about.html">Giới thiệu</a><br><a href="contact.html">Liên hệ</a></div><div class="col-6 col-md-4"><h5>Mạng xã hội</h5><div class="d-flex gap-3 fs-4"><a href="#"><i class="fa-brands fa-facebook"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a></div></div></div><hr class="border-secondary my-4"><p class="small mb-0">© 2026 Reading Books. Dùng cho mục đích học tập.</p></div></footer>
-<!-- Đúng thứ tự: config -> hàm fetch -> render và sự kiện. -->
-<script src="assets/js/config.js" defer></script>
-<script src="assets/js/api.js" defer></script>
-<script src="assets/js/products.js" defer></script>
+
+  <footer class="site-footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h4><i class="fa-solid fa-book-open me-2"></i>Reading Books</h4>
+          <p class="mb-0">Website bán sách cơ bản dùng HTML, CSS và Bootstrap.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h5>Liên kết</h5>
+          <a href="products.html">Sản phẩm</a><br>
+          <a href="about.html">Giới thiệu</a><br>
+          <a href="contact.html">Liên hệ</a>
+        </div>
+        <div class="col-6 col-md-4">
+          <h5>Mạng xã hội</h5>
+          <div class="d-flex gap-3 fs-4">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <p class="small mb-0">© 2026 Reading Books. Dùng cho mục đích học tập.</p>
+    </div>
+  </footer>
+
+  <!-- Đúng thứ tự: config -> hàm fetch -> render và sự kiện. -->
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/products.js" defer></script>
 </body>
 </html>

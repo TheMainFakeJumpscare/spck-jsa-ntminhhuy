@@ -6,19 +6,36 @@
   --paper: #f7f3ea;
   --soft: #fbfaf6;
   --line: #e5ded1;
+  --nav-active-bg: #e3f0ea;
 }
 
-* { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: "Poppins", Arial, sans-serif;
   color: var(--ink);
   background: var(--soft);
 }
 
-a { text-decoration: none; }
-.text-primary { color: var(--primary) !important; }
+main {
+  flex: 1;
+}
+
+a {
+  text-decoration: none;
+}
+
+.text-primary {
+  color: var(--primary) !important;
+}
 
 .btn-primary {
   --bs-btn-bg: var(--primary);
@@ -34,31 +51,79 @@ a { text-decoration: none; }
   --bs-btn-hover-border-color: var(--primary);
 }
 
+/* Navbar đồng bộ 100% mọi trang */
 .site-nav {
-  background: #fff;
-  border-bottom: 1px solid var(--line);
+  background: #ffffff;
+  border-bottom: 1px solid #eef2f0;
+}
+
+.site-nav .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding-top: 0.95rem;
+  padding-bottom: 0.95rem;
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
   color: var(--primary-dark);
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .nav-links a {
-  color: var(--muted);
-  font-weight: 500;
-  padding: .45rem .7rem;
-  border-radius: .5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-weight: 400;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.65rem;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .nav-links a:hover,
-.nav-links a.active {
+.nav-links a:focus-visible,
+.nav-links a.active,
+.nav-links a[aria-current="page"] {
   color: var(--primary-dark);
-  background: #eef6f4;
+  background-color: var(--nav-active-bg);
 }
 
-.cart-link { border: 1px solid var(--line); }
+.cart-link {
+  width: 2.5rem;
+  height: 2.35rem;
+  padding: 0 !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 0.6rem !important;
+  color: #4b5563 !important;
+  background-color: #ffffff !important;
+}
+
+.cart-link:hover,
+.cart-link:focus-visible,
+.cart-link.active,
+.cart-link[aria-current="page"] {
+  color: var(--primary-dark) !important;
+  background-color: var(--nav-active-bg) !important;
+  border-color: #cde3d9 !important;
+}
 
 .hero-section {
   background: linear-gradient(135deg, #f1eadb, #ffffff);
@@ -70,8 +135,8 @@ a { text-decoration: none; }
 .hero-image {
   max-height: 390px;
   object-fit: contain;
-  border-radius: .75rem;
-  box-shadow: 0 18px 40px rgba(31, 41, 51, .14);
+  border-radius: 0.75rem;
+  box-shadow: 0 18px 40px rgba(31, 41, 51, 0.14);
 }
 
 .page-header {
@@ -90,19 +155,19 @@ a { text-decoration: none; }
 .form-card,
 .faq-box {
   border: 1px solid var(--line);
-  border-radius: .75rem;
+  border-radius: 0.75rem;
   background: #fff;
-  box-shadow: 0 12px 28px rgba(31, 41, 51, .07);
+  box-shadow: 0 12px 28px rgba(31, 41, 51, 0.07);
 }
 
 .product-card {
   overflow: hidden;
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .product-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 35px rgba(31, 41, 51, .12);
+  box-shadow: 0 18px 35px rgba(31, 41, 51, 0.12);
 }
 
 .product-img-wrapper {
@@ -130,7 +195,7 @@ a { text-decoration: none; }
 .detail-image-box {
   padding: 2rem;
   border: 1px solid var(--line);
-  border-radius: .75rem;
+  border-radius: 0.75rem;
   background: #f3efe5;
   text-align: center;
 }
@@ -143,36 +208,80 @@ a { text-decoration: none; }
 .book-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: .75rem;
+  gap: 0.75rem;
   margin: 1.25rem 0;
 }
 
 .book-meta span {
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: .45rem .8rem;
+  padding: 0.45rem 0.8rem;
   background: #fff;
   color: var(--muted);
-  font-size: .9rem;
+  font-size: 0.9rem;
 }
 
-.cta-section { background: var(--primary); }
+.cta-section {
+  background: var(--primary);
+}
 
 .site-footer {
   background: #243536;
   color: #fff;
 }
 
-.site-footer a { color: #d8e3df; }
-.site-footer a:hover { color: #fff; }
+.site-footer a {
+  color: #d8e3df;
+}
+
+.site-footer a:hover {
+  color: #fff;
+}
 
 .cart-thumb {
   width: 72px;
   height: 72px;
   object-fit: contain;
-  padding: .5rem;
-  border-radius: .5rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
   background: var(--paper);
+}
+
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.25rem;
+}
+
+.catalog-search {
+  flex: 1 1 260px;
+  max-width: 450px;
+}
+
+.book-title,
+.book-author,
+.book-year {
+  overflow-wrap: anywhere;
+}
+
+.book-title {
+  line-height: 1.5;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.auth-card {
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.auth-note {
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 @media (max-width: 767.98px) {
@@ -186,19 +295,22 @@ a { text-decoration: none; }
     text-align: center;
   }
 
-  .hero-section .d-flex { justify-content: center; }
-  .hero-image { max-height: 280px; }
-  .product-img-wrapper { height: 220px; }
+  .hero-section .d-flex {
+    justify-content: center;
+  }
+
+  .hero-image {
+    max-height: 280px;
+  }
+
+  .product-img-wrapper {
+    height: 220px;
+  }
 }
 
-/* UI khởi đầu: giữ bảng màu Reading Books, bố cục đơn giản và dễ đọc. */
-body { min-height: 100vh; display: flex; flex-direction: column; }
-main { flex: 1; }
-.catalog-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem; }
-.catalog-search { flex: 1 1 260px; max-width: 450px; }
-.book-title, .book-author, .book-year { overflow-wrap: anywhere; }
-.book-title { line-height: 1.5; }
-[hidden] { display: none !important; }
-.auth-card { max-width: 440px; margin-inline: auto; }
-.auth-note { font-size: .875rem; color: var(--muted); }
-@media (prefers-reduced-motion: reduce) { .product-card { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .nav-links a {
+    transition: none;
+  }
+}

@@ -7,7 +7,7 @@ const API_CONFIG = {
   SUBJECT: "fiction",
   LIMIT: 18,
   // Open Library không có giá bán. Đây chỉ là giá minh họa cho shop học tập.
-  DEMO_PRICE: 149000,
+  DEMO_PRICE: 119000,
   COVER_BASE_URL: "https://covers.openlibrary.org/b/id",
 };
 
