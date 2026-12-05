@@ -1,12 +1,13 @@
 "use strict";
 
-const FEATURED_LIMIT = 3;
 const FALLBACK_IMAGE = "assets/images/book-placeholder.svg";
+const FEATURED_LIMIT = 3;
 
-const featuredBooksEl = document.querySelector("#featured-books");
-const featuredStatusEl = document.querySelector("#featured-status");
-const retryFeaturedBtn = document.querySelector("#retry-featured");
-const featuredTemplate = document.querySelector("#featured-card-template");
+const heroImageEl = document.querySelector("#hero-book-image");
+const featuredContainerEl = document.querySelector("#featured-books");
+const featuredTemplateEl = document.querySelector("#featured-card-template");
+const statusEl = document.querySelector("#featured-status");
+const retryBtn = document.querySelector("#retry-featured");
 
 let isLoadingFeatured = false;
 
@@ -17,102 +18,119 @@ function formatPriceVND(price) {
   }).format(Number(price) || 0);
 }
 
-function setFeaturedStatus(message, className = "text-secondary mb-2") {
-  if (!featuredStatusEl) return;
-  featuredStatusEl.className = className;
-  featuredStatusEl.textContent = message;
+function applyImageWithFallback(imgEl, src, altText) {
+  if (!imgEl) return;
+  imgEl.alt = altText || "Bìa sách";
+  imgEl.src = src || FALLBACK_IMAGE;
+  imgEl.addEventListener(
+    "error",
+    () => {
+      if (imgEl.src !== FALLBACK_IMAGE) {
+        imgEl.src = FALLBACK_IMAGE;
+      }
+    },
+    { once: true }
+  );
+}
+
+function renderHeroBook(books) {
+  if (!heroImageEl || !Array.isArray(books) || books.length === 0) return;
+
+  const candidateWithCover =
+    books.find((b) => b.image && b.image !== FALLBACK_IMAGE) || books[0];
+
+  applyImageWithFallback(
+    heroImageEl,
+    candidateWithCover.image,
+    candidateWithCover.title
+  );
 }
 
 function createFeaturedCard(book) {
-  if (!featuredTemplate) return null;
+  const fragment = featuredTemplateEl.content.cloneNode(true);
+  const imgEl = fragment.querySelector(".product-image");
+  const titleEl = fragment.querySelector(".featured-title");
+  const authorEl = fragment.querySelector(".featured-author");
+  const yearEl = fragment.querySelector(".featured-year");
+  const priceEl = fragment.querySelector(".featured-price");
+  const sourceEl = fragment.querySelector(".featured-source");
 
-  const clone = featuredTemplate.content.cloneNode(true);
-  const itemEl = clone.querySelector(".featured-item");
-  const imgEl = clone.querySelector("img");
-  const titleEl = clone.querySelector(".featured-title");
-  const authorEl = clone.querySelector(".featured-author");
-  const yearEl = clone.querySelector(".featured-year");
-  const priceEl = clone.querySelector(".featured-price");
-  const sourceEl = clone.querySelector(".featured-source");
+  applyImageWithFallback(imgEl, book.image, book.title);
 
-  const titleText = String(book.title || "Chưa có tên sách");
-  const authorText = String(book.author || "Chưa rõ tác giả");
-
-  if (itemEl && book.id) {
-    itemEl.dataset.id = String(book.id);
+  if (titleEl) titleEl.textContent = book.title;
+  if (authorEl) authorEl.textContent = book.author;
+  if (yearEl) {
+    yearEl.textContent = book.year ? `Xuất bản: ${book.year}` : "Năm xuất bản: Không rõ";
   }
-
-  if (imgEl) {
-    imgEl.src = book.image || FALLBACK_IMAGE;
-    imgEl.alt = `Bìa sách ${titleText}`;
-    imgEl.addEventListener("error", () => {
-      imgEl.src = FALLBACK_IMAGE;
-    }, { once: true });
-  }
-
-  if (titleEl) titleEl.textContent = titleText;
-  if (authorEl) authorEl.textContent = `Tác giả: ${authorText}`;
-  if (yearEl) yearEl.textContent = `Xuất bản lần đầu: ${book.year ?? "Chưa rõ"}`;
   if (priceEl) priceEl.textContent = formatPriceVND(book.price);
-
   if (sourceEl) {
-    const baseUrl = typeof API_CONFIG !== "undefined" && API_CONFIG.BASE_URL
-      ? API_CONFIG.BASE_URL
-      : "https://openlibrary.org";
-    sourceEl.href = `${baseUrl}/works/${encodeURIComponent(String(book.id || ""))}`;
+    sourceEl.href = book.sourceUrl || `${API_CONFIG.BASE_URL}/works/${encodeURIComponent(book.id)}`;
   }
 
-  return clone;
+  return fragment;
 }
 
-function renderFeaturedBooks(syncedBooks) {
-  if (!featuredBooksEl) return;
+function renderFeaturedBooks(books) {
+  if (!featuredContainerEl || !featuredTemplateEl) return;
 
-  const topBooks = Array.isArray(syncedBooks) ? syncedBooks.slice(0, FEATURED_LIMIT) : [];
-  featuredBooksEl.replaceChildren();
+  featuredContainerEl.replaceChildren();
+  const topBooks = books.slice(0, FEATURED_LIMIT);
 
   if (!topBooks.length) {
-    setFeaturedStatus("Hiện chưa có sách nổi bật để hiển thị.");
+    if (statusEl) {
+      statusEl.className = "text-secondary mb-2";
+      statusEl.textContent = "Hiện chưa có sách nổi bật để hiển thị.";
+      statusEl.hidden = false;
+    }
     return;
   }
 
+  const domFragment = document.createDocumentFragment();
   topBooks.forEach((book) => {
-    const card = createFeaturedCard(book);
-    if (card) featuredBooksEl.append(card);
+    domFragment.append(createFeaturedCard(book));
   });
+  featuredContainerEl.append(domFragment);
 
-  setFeaturedStatus(`Hiển thị ${topBooks.length} sách nổi bật đồng bộ từ API.`);
+  if (statusEl) statusEl.hidden = true;
 }
 
 async function loadFeaturedBooks() {
-  if (isLoadingFeatured || !featuredBooksEl) return;
+  if (isLoadingFeatured) return;
+  isLoadingFeatured = true;
 
-  if (typeof getSyncedBooks !== "function") {
-    setFeaturedStatus("Thiếu hàm getSyncedBooks(). Kiểm tra thứ tự nạp api.js trước home.js.", "text-danger mb-2");
-    return;
+  if (featuredContainerEl) featuredContainerEl.setAttribute("aria-busy", "true");
+  if (retryBtn) retryBtn.hidden = true;
+  if (statusEl) {
+    statusEl.className = "text-secondary mb-2";
+    statusEl.textContent = "Đang tải sách nổi bật từ Open Library...";
+    statusEl.hidden = false;
   }
 
-  isLoadingFeatured = true;
-  featuredBooksEl.setAttribute("aria-busy", "true");
-  if (retryFeaturedBtn) retryFeaturedBtn.hidden = true;
-  setFeaturedStatus("Đang tải sách nổi bật...");
-
   try {
-    const syncedBooks = await getSyncedBooks(2);
-    renderFeaturedBooks(syncedBooks);
+    const books = await getSyncedBooks();
+    renderHeroBook(books);
+    renderFeaturedBooks(books);
   } catch (error) {
-    featuredBooksEl.replaceChildren();
-    const msg = error && error.message ? `${error.message} ` : "";
-    setFeaturedStatus(`${msg}Không tải được sách nổi bật. Kiểm tra kết nối Internet và thử lại.`, "text-danger mb-2");
-    if (retryFeaturedBtn) retryFeaturedBtn.hidden = false;
+    if (featuredContainerEl) featuredContainerEl.replaceChildren();
+    if (heroImageEl) {
+      applyImageWithFallback(heroImageEl, FALLBACK_IMAGE, "Bìa sách");
+    }
+    if (statusEl) {
+      statusEl.className = "alert alert-danger mb-2";
+      statusEl.textContent = error && error.message
+        ? `${error.message}. Vui lòng thử lại.`
+        : "Không thể tải sách từ Open Library. Vui lòng thử lại.";
+      statusEl.hidden = false;
+    }
+    if (retryBtn) retryBtn.hidden = false;
   } finally {
     isLoadingFeatured = false;
-    featuredBooksEl.setAttribute("aria-busy", "false");
+    if (featuredContainerEl) featuredContainerEl.setAttribute("aria-busy", "false");
   }
 }
 
-if (retryFeaturedBtn) {
-  retryFeaturedBtn.addEventListener("click", loadFeaturedBooks);
+if (retryBtn) {
+  retryBtn.addEventListener("click", loadFeaturedBooks);
 }
 
 loadFeaturedBooks();

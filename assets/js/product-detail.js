@@ -74,26 +74,46 @@ function renderBookDetail(book) {
   currentBook = book;
   document.title = `${book.title} | Reading Books`;
 
-  if (breadcrumbTitleEl) breadcrumbTitleEl.textContent = book.title;
-  if (badgeEl) {
-    badgeEl.textContent = Array.isArray(book.subjects) && book.subjects.length > 0
-      ? book.subjects[0]
-      : "Sách Open Library";
+  if (breadcrumbTitleEl) {
+    breadcrumbTitleEl.textContent = book.title;
   }
-  if (titleEl) titleEl.textContent = book.title;
-  if (priceEl) priceEl.textContent = formatPriceVND(book.price);
-  if (descriptionEl) descriptionEl.textContent = book.description;
+
+  if (badgeEl) {
+    badgeEl.textContent =
+      Array.isArray(book.subjects) && book.subjects.length > 0
+        ? book.subjects[0]
+        : "Sách Open Library";
+  }
+
+  if (titleEl) {
+    titleEl.textContent = book.title;
+  }
+
+  if (priceEl) {
+    priceEl.textContent = formatPriceVND(book.price ?? API_CONFIG.DEMO_PRICE ?? 149000);
+  }
+
+  if (descriptionEl) {
+    descriptionEl.textContent = book.description;
+  }
 
   if (imageEl) {
     imageEl.src = book.image || FALLBACK_IMAGE;
-    imageEl.alt = book.title;
-    imageEl.addEventListener("error", () => {
-      imageEl.src = FALLBACK_IMAGE;
-    }, { once: true });
+    imageEl.alt = book.title || "Bìa sách";
+    imageEl.addEventListener(
+      "error",
+      () => {
+        if (imageEl.src !== FALLBACK_IMAGE) {
+          imageEl.src = FALLBACK_IMAGE;
+        }
+      },
+      { once: true }
+    );
   }
 
   if (sourceLinkEl) {
-    sourceLinkEl.href = book.sourceUrl || `${API_CONFIG.BASE_URL}/works/${encodeURIComponent(book.id)}`;
+    sourceLinkEl.href =
+      book.sourceUrl || `${API_CONFIG.BASE_URL}/works/${encodeURIComponent(book.id)}`;
   }
 
   if (cartFeedbackEl) {
@@ -112,12 +132,18 @@ async function loadBookDetail() {
   if (!bookId) {
     if (contentEl) contentEl.hidden = true;
     if (retryBtn) retryBtn.hidden = true;
-    setDetailStatus("Thiếu mã sách trên đường dẫn (?id=...). Hãy chọn sách từ trang Sản phẩm.", "alert alert-warning");
+    setDetailStatus(
+      "Thiếu mã sách trên đường dẫn (?id=...). Hãy chọn sách từ trang Sản phẩm.",
+      "alert alert-warning"
+    );
     return;
   }
 
   if (typeof fetchBookById !== "function") {
-    setDetailStatus("Thiếu hàm fetchBookById(). Kiểm tra thứ tự nạp api.js trước product-detail.js.", "alert alert-danger");
+    setDetailStatus(
+      "Thiếu hàm fetchBookById(). Kiểm tra thứ tự nạp api.js trước product-detail.js.",
+      "alert alert-danger"
+    );
     return;
   }
 
@@ -135,7 +161,10 @@ async function loadBookDetail() {
   } catch (error) {
     if (contentEl) contentEl.hidden = true;
     const msg = error && error.message ? error.message : "Không tải được chi tiết sách.";
-    setDetailStatus(`${msg} Kiểm tra kết nối Internet hoặc mã sách rồi thử lại.`, "alert alert-danger");
+    setDetailStatus(
+      `${msg} Kiểm tra kết nối Internet hoặc mã sách rồi thử lại.`,
+      "alert alert-danger"
+    );
     if (retryBtn) retryBtn.hidden = false;
   } finally {
     isLoadingDetail = false;
