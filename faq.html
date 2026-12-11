@@ -19,31 +19,55 @@
                 href="index.html"><i class="fa-solid fa-book-open me-2"></i>Reading Books</a>
             <div class="nav-links d-flex flex-wrap align-items-center gap-2"><a href="index.html">Trang chủ</a><a
                     href="products.html">Sản phẩm</a><a href="about.html">Giới thiệu</a><a href="contact.html">Liên
-                    hệ</a><a href="faq.html">FAQ</a><a href="login.html">Đăng nhập</a><a class="cart-link"
+                    hệ</a><a class="active" href="faq.html" aria-current="page">FAQ</a><a href="login.html">Đăng nhập</a><a class="cart-link"
                     href="cart.html" aria-label="Giỏ hàng"><i class="fa-solid fa-cart-shopping"></i></a></div>
         </div>
     </nav>
     <main>
         <section class="page-header py-5 text-center">
             <div class="container">
+                <span class="badge rounded-pill text-bg-primary mb-2">Hỗ trợ &amp; Giải đáp</span>
                 <h1 class="fw-bold">Câu hỏi thường gặp</h1>
                 <p class="text-secondary mb-0">Một số thông tin cơ bản khi mua sách.</p>
             </div>
         </section>
         <section class="py-5">
             <div class="container faq-container">
-                <div class="faq-box p-4 mb-3">
-                    <h2 class="h5">Sách có những thể loại nào?</h2>
-                    <p class="text-secondary mb-0">Cửa hàng có sách kinh dị, phiêu lưu, truyện tranh, lịch sử, toán học
+                <details class="faq-box p-4 mb-3" open>
+                    <summary class="h5 d-flex align-items-center justify-content-between gap-2 mb-0">
+                        <span><i class="fa-solid fa-layer-group text-primary me-2"></i>Sách có những thể loại nào?</span>
+                        <span class="badge text-bg-light border">Thể loại</span>
+                    </summary>
+                    <p class="text-secondary mt-3 mb-0">Cửa hàng có sách kinh dị, phiêu lưu, truyện tranh, lịch sử, toán học
                         và khoa học.</p>
-                </div>
-                <div class="faq-box p-4 mb-3">
-                    <h2 class="h5">Có giao hàng không?</h2>
-                    <p class="text-secondary mb-0">Website mô phỏng phí giao hàng 119.000đ.</p>
-                </div>
-                <div class="faq-box p-4">
-                    <h2 class="h5">Website có dùng JavaScript không?</h2>
-                    <p class="text-secondary mb-0">Không. Các trang được làm tĩnh bằng HTML, CSS và Bootstrap.</p>
+                </details>
+                <details class="faq-box p-4 mb-3">
+                    <summary class="h5 d-flex align-items-center justify-content-between gap-2 mb-0">
+                        <span><i class="fa-solid fa-truck-fast text-primary me-2"></i>Có giao hàng không?</span>
+                        <span class="badge text-bg-light border">Giao hàng</span>
+                    </summary>
+                    <p class="text-secondary mt-3 mb-0">Website mô phỏng phí giao hàng 149.000đ.</p>
+                </details>
+                <details class="faq-box p-4 mb-3">
+                    <summary class="h5 d-flex align-items-center justify-content-between gap-2 mb-0">
+                        <span><i class="fa-solid fa-code text-primary me-2"></i>Website có dùng JavaScript không?</span>
+                        <span class="badge text-bg-light border">Kỹ thuật</span>
+                    </summary>
+                    <p class="text-secondary mt-3 mb-0">Không. Các trang được làm tĩnh bằng HTML, CSS và Bootstrap.</p>
+                </details>
+                <details class="faq-box p-4 mb-4">
+                    <summary class="h5 d-flex align-items-center justify-content-between gap-2 mb-0">
+                        <span><i class="fa-solid fa-tags text-primary me-2"></i>Giá bán hiển thị có phải giá thật không?</span>
+                        <span class="badge text-bg-light border">Giá bán</span>
+                    </summary>
+                    <p class="text-secondary mt-3 mb-0">Các mức giá hiển thị trên website là dữ liệu mẫu phục vụ bài thực hành.</p>
+                </details>
+                <div class="faq-box p-4 text-center">
+                    <p class="fw-semibold mb-2">Cần xem thêm sách hoặc liên hệ hỗ trợ?</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <a href="products.html" class="btn btn-primary">Xem sản phẩm</a>
+                        <a href="contact.html" class="btn btn-outline-primary">Liên hệ</a>
+                    </div>
                 </div>
             </div>
         </section>

@@ -18,9 +18,10 @@
         <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3 py-3"><a class="brand"
                 href="index.html"><i class="fa-solid fa-book-open me-2"></i>Reading Books</a>
             <div class="nav-links d-flex flex-wrap align-items-center gap-2"><a href="index.html">Trang chủ</a><a
-                    href="products.html">Sản phẩm</a><a href="about.html">Giới thiệu</a><a href="contact.html">Liên
-                    hệ</a><a href="faq.html">FAQ</a><a href="login.html">Đăng nhập</a><a class="cart-link"
-                    href="cart.html" aria-label="Giỏ hàng"><i class="fa-solid fa-cart-shopping"></i></a></div>
+                    href="products.html">Sản phẩm</a><a href="about.html">Giới thiệu</a><a class="active"
+                    href="contact.html" aria-current="page">Liên hệ</a><a href="faq.html">FAQ</a><a
+                    href="login.html">Đăng nhập</a><a class="cart-link" href="cart.html" aria-label="Giỏ hàng"><i
+                        class="fa-solid fa-cart-shopping"></i></a></div>
         </div>
     </nav>
     <main>
@@ -38,16 +39,23 @@
                             <h2 class="h4 fw-bold mb-4">Cửa hàng</h2>
                             <p><i class="fa-solid fa-location-dot text-primary me-2"></i>123 Đường Sách, TP.HCM</p>
                             <p><i class="fa-solid fa-phone text-primary me-2"></i>0123 456 789</p>
-                            <p><i class="fa-solid fa-envelope text-primary me-2"></i>readingbooks@example.com</p>
+                            <p class="mb-0"><i class="fa-solid fa-envelope text-primary me-2"></i>readingbooks@example.com</p>
                         </div>
                     </div>
                     <div class="col-lg-7">
-                        <form class="form-card p-4">
-                            <h2 class="h4 fw-bold mb-4">Gửi tin nhắn</h2><label class="form-label">Họ và
-                                tên</label><input class="form-control mb-3" type="text"><label
-                                class="form-label">Email</label><input class="form-control mb-3" type="email"><label
-                                class="form-label">Nội dung</label><textarea class="form-control mb-3"
-                                rows="4"></textarea><button class="btn btn-primary" type="button">Gửi liên hệ</button>
+                        <form id="contact-form" class="form-card p-4" novalidate>
+                            <h2 class="h4 fw-bold mb-4">Gửi tin nhắn</h2>
+                            <div id="contact-alert" class="alert alert-danger" role="alert" hidden></div>
+                            <div id="contact-success" class="alert alert-success" role="status" aria-live="polite" hidden>
+                                Liên hệ thành công
+                            </div>
+                            <label class="form-label" for="contact-name">Họ và tên</label>
+                            <input id="contact-name" name="name" class="form-control mb-3" type="text" required>
+                            <label class="form-label" for="contact-email">Email</label>
+                            <input id="contact-email" name="email" class="form-control mb-3" type="email" required>
+                            <label class="form-label" for="contact-message">Nội dung</label>
+                            <textarea id="contact-message" name="message" class="form-control mb-3" rows="4"></textarea>
+                            <button class="btn btn-primary" type="submit">Gửi liên hệ</button>
                         </form>
                     </div>
                 </div>
@@ -76,6 +84,7 @@
             <p class="small mb-0">© 2026 Reading Books. Dùng cho mục đích học tập.</p>
         </div>
     </footer>
+    <script src="assets/js/contact.js" defer></script>
 </body>
 
 </html>

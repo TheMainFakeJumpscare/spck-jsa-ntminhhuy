@@ -2,18 +2,19 @@
 <html lang="vi">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chi tiết sách | Reading Books</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="assets/css/style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chi tiết sách | Reading Books</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
+<<<<<<< Updated upstream
   <nav class="site-nav shadow-sm sticky-top">
     <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
       <a class="brand" href="index.html"><i class="fa-solid fa-book-open me-2"></i>Reading Books</a>
@@ -56,9 +57,24 @@
           <div class="col-lg-6">
             <div class="detail-image-box">
               <img id="detail-image" src="assets/images/book-placeholder.svg" class="img-fluid" alt="">
+=======
+    <nav class="site-nav shadow-sm sticky-top">
+        <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
+            <a class="brand" href="index.html"><i class="fa-solid fa-book-open me-2"></i>Reading Books</a>
+            <div class="nav-links d-flex flex-wrap align-items-center gap-2">
+                <a href="index.html">Trang chủ</a>
+                <a class="active" href="products.html">Sản phẩm</a>
+                <a href="about.html">Giới thiệu</a>
+                <a href="contact.html">Liên hệ</a>
+                <a href="faq.html">FAQ</a>
+                <a href="login.html">Đăng nhập</a>
+                <a class="cart-link" href="cart.html" aria-label="Giỏ hàng"><i class="fa-solid fa-cart-shopping"></i></a>
+>>>>>>> Stashed changes
             </div>
-          </div>
+        </div>
+    </nav>
 
+<<<<<<< Updated upstream
           <div class="col-lg-6">
             <span id="detail-badge" class="badge text-bg-light border">Sách Open Library</span>
             <h1 id="detail-title" class="fw-bold mt-3"></h1>
@@ -70,8 +86,22 @@
               <span>Bìa mềm</span>
               <span>Giấy chống lóa</span>
               <span>Tặng bookmark</span>
+=======
+    <main>
+        <section class="page-header py-4">
+            <div class="container">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+                        <li class="breadcrumb-item"><a href="products.html">Sản phẩm</a></li>
+                        <li id="breadcrumb-title" class="breadcrumb-item active" aria-current="page">Chi tiết sách</li>
+                    </ol>
+                </nav>
+>>>>>>> Stashed changes
             </div>
+        </section>
 
+<<<<<<< Updated upstream
             <div class="d-flex flex-wrap gap-2">
               <button id="add-to-cart-btn" type="button" class="btn btn-primary btn-lg">
                 <i class="fa-solid fa-cart-plus me-2"></i>Thêm vào giỏ
@@ -81,51 +111,74 @@
               </a>
               <a class="btn btn-outline-primary btn-lg" href="products.html">Quay lại</a>
             </div>
+=======
+        <section class="py-5">
+            <div class="container">
+                <p id="detail-status" class="text-secondary mb-3" role="status" aria-live="polite">
+                    Đang tải chi tiết sách từ Open Library...
+                </p>
+                <button id="retry-detail" type="button" class="btn btn-outline-primary mb-4" hidden>Thử lại</button>
+>>>>>>> Stashed changes
 
-            <div class="mt-3">
-              <a id="detail-source-link" href="#" target="_blank" rel="noopener" class="small text-secondary">
-                Xem nguồn Open Library ↗
-              </a>
+                <div id="book-detail-content" class="row g-5 align-items-center" aria-busy="true" hidden>
+                    <div class="col-lg-6">
+                        <div class="detail-image-box">
+                            <img id="detail-image" src="assets/images/book-placeholder.svg" class="img-fluid" alt="">
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <span id="detail-badge" class="badge text-bg-light border">Sách hay</span>
+                        <h1 id="detail-title" class="fw-bold mt-3"></h1>
+                        <p id="detail-price" class="price fs-3">149.000đ</p>
+                        <p id="detail-description" class="text-secondary"></p>
+
+                        <div class="book-meta">
+                            <span>Bìa mềm</span>
+                            <span>Giấy chống lóa</span>
+                            <span>Tặng bookmark</span>
+                        </div>
+
+                        <button id="add-to-cart-btn" type="button" class="btn btn-primary btn-lg">
+                            <i class="fa-solid fa-cart-plus me-2"></i>Thêm vào giỏ
+                        </button>
+                        <a class="btn btn-outline-primary btn-lg ms-2" href="products.html">Quay lại</a>
+
+                        <div class="mt-3">
+                            <a id="detail-source-link" href="#" target="_blank" rel="noopener" class="small text-secondary">
+                                Xem nguồn Open Library ↗
+                            </a>
+                        </div>
+
+                        <p id="cart-feedback" class="small text-success fw-semibold mt-2 mb-0" role="status" aria-live="polite" hidden></p>
+                    </div>
+                </div>
             </div>
+        </section>
+    </main>
 
-            <p id="cart-feedback" class="small text-success fw-semibold mt-2 mb-0" role="status" aria-live="polite" hidden></p>
-          </div>
+    <footer class="site-footer py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <h4><i class="fa-solid fa-book-open me-2"></i>Reading Books</h4>
+                    <p class="mb-0">Website bán sách cơ bản dùng HTML, CSS và Bootstrap.</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h5>Liên kết</h5>
+                    <a href="products.html">Sản phẩm</a><br>
+                    <a href="about.html">Giới thiệu</a><br>
+                    <a href="contact.html">Liên hệ</a>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <p class="small mb-0">© 2026 Reading Books. Dùng cho mục đích học tập.</p>
         </div>
-      </div>
-    </section>
-  </main>
+    </footer>
 
-  <footer class="site-footer py-5">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-md-5">
-          <h4><i class="fa-solid fa-book-open me-2"></i>Reading Books</h4>
-          <p class="mb-0">Website bán sách cơ bản dùng HTML, CSS và Bootstrap.</p>
-        </div>
-        <div class="col-6 col-md-3">
-          <h5>Liên kết</h5>
-          <a href="products.html">Sản phẩm</a><br>
-          <a href="about.html">Giới thiệu</a><br>
-          <a href="contact.html">Liên hệ</a>
-        </div>
-        <div class="col-6 col-md-4">
-          <h5>Mạng xã hội</h5>
-          <div class="d-flex gap-3 fs-4">
-            <a href="#"><i class="fa-brands fa-facebook"></i></a>
-            <a href="#"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#"><i class="fa-brands fa-youtube"></i></a>
-          </div>
-        </div>
-      </div>
-      <hr class="border-secondary my-4">
-      <p class="small mb-0">© 2026 Reading Books. Dùng cho mục đích học tập.</p>
-    </div>
-  </footer>
-
-  <!-- Đúng thứ tự: config -> api -> product-detail -->
-  <script src="assets/js/config.js" defer></script>
-  <script src="assets/js/api.js" defer></script>
-  <script src="assets/js/product-detail.js" defer></script>
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/product-detail.js" defer></script>
 </body>
 
 </html>

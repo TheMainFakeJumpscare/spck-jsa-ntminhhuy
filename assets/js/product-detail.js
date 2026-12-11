@@ -71,7 +71,7 @@ function setDetailStatus(message, className = "text-secondary mb-3") {
 }
 
 function addBookToCart(book) {
-  if (!book || !book.id) return;
+  if (!book || !book.id) return false;
 
   const defaultPrice =
     typeof API_CONFIG !== "undefined" && API_CONFIG.DEMO_PRICE !== undefined
@@ -93,6 +93,7 @@ function addBookToCart(book) {
     });
   }
 
+<<<<<<< Updated upstream
   writeCartToStorage(cart);
   updateCartBadge();
 
@@ -100,8 +101,25 @@ function addBookToCart(book) {
     cartFeedbackEl.innerHTML =
       `Đã thêm "<strong>${book.title || "sách"}</strong>" vào giỏ hàng. ` +
       `<a href="cart.html" class="text-decoration-underline ms-1">Xem giỏ hàng →</a>`;
+=======
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  } catch (_) {
+    if (cartFeedbackEl) {
+      cartFeedbackEl.className = "small text-danger fw-semibold mt-2 mb-0";
+      cartFeedbackEl.textContent = "Không thể lưu giỏ hàng. Hãy kiểm tra trình duyệt rồi thử lại.";
+      cartFeedbackEl.hidden = false;
+    }
+    return false;
+  }
+
+  if (cartFeedbackEl) {
+    cartFeedbackEl.className = "small text-success fw-semibold mt-2 mb-0";
+    cartFeedbackEl.textContent = `Đã thêm "${book.title}" vào giỏ hàng.`;
+>>>>>>> Stashed changes
     cartFeedbackEl.hidden = false;
   }
+  return true;
 }
 
 function renderBookDetail(book) {
@@ -216,7 +234,9 @@ async function loadBookDetail() {
 
 if (addToCartBtn) {
   addToCartBtn.addEventListener("click", () => {
-    addBookToCart(currentBook);
+    if (addBookToCart(currentBook)) {
+      window.location.assign("cart.html");
+    }
   });
 }
 
