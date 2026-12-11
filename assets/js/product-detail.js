@@ -14,6 +14,8 @@ const priceEl = document.querySelector("#detail-price");
 const descriptionEl = document.querySelector("#detail-description");
 const sourceLinkEl = document.querySelector("#detail-source-link");
 const addToCartBtn = document.querySelector("#add-to-cart-btn");
+const goToCartBtn = document.querySelector("#go-to-cart-btn");
+const cartBadgeEl = document.querySelector("#cart-badge");
 const cartFeedbackEl = document.querySelector("#cart-feedback");
 
 let currentBook = null;
@@ -31,6 +33,36 @@ function getBookIdFromUrl() {
   return (params.get("id") || "").trim();
 }
 
+function readCartFromStorage() {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function writeCartToStorage(cart) {
+  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+}
+
+function updateCartBadge() {
+  const cart = readCartFromStorage();
+  const totalQty = cart.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
+
+  if (cartBadgeEl) {
+    cartBadgeEl.textContent = String(totalQty);
+    cartBadgeEl.hidden = totalQty <= 0;
+  }
+
+  if (goToCartBtn) {
+    goToCartBtn.innerHTML = totalQty > 0
+      ? `<i class="fa-solid fa-cart-shopping me-2"></i>Giỏ hàng (${totalQty})`
+      : `<i class="fa-solid fa-cart-shopping me-2"></i>Giỏ hàng`;
+  }
+}
+
 function setDetailStatus(message, className = "text-secondary mb-3") {
   if (!statusEl) return;
   statusEl.className = className;
@@ -41,37 +73,48 @@ function setDetailStatus(message, className = "text-secondary mb-3") {
 function addBookToCart(book) {
   if (!book || !book.id) return;
 
-  let cart = [];
-  try {
-    const raw = localStorage.getItem(CART_STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    if (Array.isArray(parsed)) cart = parsed;
-  } catch (_) {
-    cart = [];
-  }
+  const defaultPrice =
+    typeof API_CONFIG !== "undefined" && API_CONFIG.DEMO_PRICE !== undefined
+      ? Number(API_CONFIG.DEMO_PRICE) || 149000
+      : 149000;
 
+  const cart = readCartFromStorage();
   const existing = cart.find((item) => String(item.id) === String(book.id));
+
   if (existing) {
     existing.quantity = (Number(existing.quantity) || 1) + 1;
   } else {
     cart.push({
       id: String(book.id),
-      title: book.title,
+      title: book.title || "Chưa có tên sách",
       image: book.image || FALLBACK_IMAGE,
-      price: Number(book.price) || Number(API_CONFIG.DEMO_PRICE) || 149000,
+      price: Number(book.price) || defaultPrice,
       quantity: 1
     });
   }
 
-  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  writeCartToStorage(cart);
+  updateCartBadge();
+
   if (cartFeedbackEl) {
-    cartFeedbackEl.textContent = `Đã thêm "${book.title}" vào giỏ hàng.`;
+    cartFeedbackEl.innerHTML =
+      `Đã thêm "<strong>${book.title || "sách"}</strong>" vào giỏ hàng. ` +
+      `<a href="cart.html" class="text-decoration-underline ms-1">Xem giỏ hàng →</a>`;
     cartFeedbackEl.hidden = false;
   }
 }
 
 function renderBookDetail(book) {
   currentBook = book;
+  const defaultPrice =
+    typeof API_CONFIG !== "undefined" && API_CONFIG.DEMO_PRICE !== undefined
+      ? API_CONFIG.DEMO_PRICE
+      : 149000;
+  const baseUrl =
+    typeof API_CONFIG !== "undefined" && API_CONFIG.BASE_URL
+      ? API_CONFIG.BASE_URL
+      : "https://openlibrary.org";
+
   document.title = `${book.title} | Reading Books`;
 
   if (breadcrumbTitleEl) {
@@ -90,11 +133,11 @@ function renderBookDetail(book) {
   }
 
   if (priceEl) {
-    priceEl.textContent = formatPriceVND(book.price ?? API_CONFIG.DEMO_PRICE ?? 149000);
+    priceEl.textContent = formatPriceVND(book.price ?? defaultPrice);
   }
 
   if (descriptionEl) {
-    descriptionEl.textContent = book.description;
+    descriptionEl.textContent = book.description || "Chưa có mô tả chi tiết cho cuốn sách này.";
   }
 
   if (imageEl) {
@@ -112,8 +155,7 @@ function renderBookDetail(book) {
   }
 
   if (sourceLinkEl) {
-    sourceLinkEl.href =
-      book.sourceUrl || `${API_CONFIG.BASE_URL}/works/${encodeURIComponent(book.id)}`;
+    sourceLinkEl.href = book.sourceUrl || `${baseUrl}/works/${encodeURIComponent(book.id)}`;
   }
 
   if (cartFeedbackEl) {
@@ -182,4 +224,5 @@ if (retryBtn) {
   retryBtn.addEventListener("click", loadBookDetail);
 }
 
+updateCartBadge();
 loadBookDetail();

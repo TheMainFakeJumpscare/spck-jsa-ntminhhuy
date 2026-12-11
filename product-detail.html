@@ -24,7 +24,10 @@
         <a href="contact.html">Liên hệ</a>
         <a href="faq.html">FAQ</a>
         <a href="login.html">Đăng nhập</a>
-        <a class="cart-link" href="cart.html" aria-label="Giỏ hàng"><i class="fa-solid fa-cart-shopping"></i></a>
+        <a class="cart-link" href="cart.html" aria-label="Giỏ hàng">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="cart-badge" class="badge text-bg-primary ms-1" hidden>0</span>
+        </a>
       </div>
     </div>
   </nav>
@@ -63,16 +66,21 @@
             <p class="small text-secondary mb-2">Giá bán 149.000đ là giá demo, không lấy từ API.</p>
             <p id="detail-description" class="text-secondary"></p>
 
-            <div class="book-meta">
+            <div class="book-meta mb-4">
               <span>Bìa mềm</span>
               <span>Giấy chống lóa</span>
               <span>Tặng bookmark</span>
             </div>
 
-            <button id="add-to-cart-btn" type="button" class="btn btn-primary btn-lg">
-              <i class="fa-solid fa-cart-plus me-2"></i>Thêm vào giỏ
-            </button>
-            <a class="btn btn-outline-primary btn-lg ms-2" href="products.html">Quay lại</a>
+            <div class="d-flex flex-wrap gap-2">
+              <button id="add-to-cart-btn" type="button" class="btn btn-primary btn-lg">
+                <i class="fa-solid fa-cart-plus me-2"></i>Thêm vào giỏ
+              </button>
+              <a id="go-to-cart-btn" href="cart.html" class="btn btn-success btn-lg">
+                <i class="fa-solid fa-cart-shopping me-2"></i>Giỏ hàng
+              </a>
+              <a class="btn btn-outline-primary btn-lg" href="products.html">Quay lại</a>
+            </div>
 
             <div class="mt-3">
               <a id="detail-source-link" href="#" target="_blank" rel="noopener" class="small text-secondary">

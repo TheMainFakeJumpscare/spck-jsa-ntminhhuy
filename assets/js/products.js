@@ -21,7 +21,9 @@ function formatPriceVND(price) {
 }
 
 function getDetailUrl(bookId) {
-  return `product-detail.html?id=${encodeURIComponent(bookId)}`;
+  const cleanId = String(bookId ?? "").trim();
+  if (!cleanId) return "product-detail.html";
+  return `product-detail.html?id=${encodeURIComponent(cleanId)}`;
 }
 
 function setControlsDisabled(disabled) {
@@ -82,6 +84,12 @@ function createBookCard(book) {
   const sourceLinkEl = fragment.querySelector(".book-source");
 
   const detailHref = getDetailUrl(book.id);
+  const baseUrl = typeof API_CONFIG !== "undefined" && API_CONFIG.BASE_URL
+    ? API_CONFIG.BASE_URL
+    : "https://openlibrary.org";
+  const demoPrice = typeof API_CONFIG !== "undefined" && API_CONFIG.DEMO_PRICE !== undefined
+    ? API_CONFIG.DEMO_PRICE
+    : 149000;
 
   if (imgEl) {
     imgEl.src = book.image || FALLBACK_IMAGE;
@@ -116,15 +124,23 @@ function createBookCard(book) {
   }
 
   if (priceEl) {
-    priceEl.textContent = formatPriceVND(book.price ?? API_CONFIG.DEMO_PRICE ?? 149000);
+    priceEl.textContent = formatPriceVND(book.price ?? demoPrice);
   }
 
   if (detailLinkEl) {
     detailLinkEl.href = detailHref;
+    detailLinkEl.setAttribute("aria-label", `Xem chi tiết ${book.title || "sách"}`);
+  } else if (sourceLinkEl && sourceLinkEl.parentNode) {
+    const fallbackDetailLink = document.createElement("a");
+    fallbackDetailLink.className = "book-detail btn btn-primary mb-2";
+    fallbackDetailLink.href = detailHref;
+    fallbackDetailLink.textContent = "Xem chi tiết";
+    fallbackDetailLink.setAttribute("aria-label", `Xem chi tiết ${book.title || "sách"}`);
+    sourceLinkEl.parentNode.insertBefore(fallbackDetailLink, sourceLinkEl);
   }
 
   if (sourceLinkEl) {
-    sourceLinkEl.href = book.sourceUrl || `${API_CONFIG.BASE_URL}/works/${encodeURIComponent(book.id)}`;
+    sourceLinkEl.href = book.sourceUrl || `${baseUrl}/works/${encodeURIComponent(book.id || "")}`;
   }
 
   return fragment;
