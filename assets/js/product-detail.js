@@ -57,13 +57,9 @@ function updateCartBadge() {
   }
 
   if (goToCartBtn) {
-    const icon = document.createElement("i");
-    icon.className = "fa-solid fa-cart-shopping me-2";
-    goToCartBtn.textContent = "";
-    goToCartBtn.appendChild(icon);
-    goToCartBtn.appendChild(
-      document.createTextNode(totalQty > 0 ? `Giỏ hàng (${totalQty})` : "Giỏ hàng")
-    );
+    goToCartBtn.innerHTML = totalQty > 0
+      ? `<i class="fa-solid fa-cart-shopping me-2"></i>Giỏ hàng (${totalQty})`
+      : `<i class="fa-solid fa-cart-shopping me-2"></i>Giỏ hàng`;
   }
 }
 
@@ -74,33 +70,8 @@ function setDetailStatus(message, className = "text-secondary mb-3") {
   statusEl.hidden = false;
 }
 
-function setCartFeedback(message, isError = false, showCartLink = false) {
-  if (!cartFeedbackEl) return;
-  cartFeedbackEl.className = isError
-    ? "small text-danger fw-semibold mt-2 mb-0"
-    : "small text-success fw-semibold mt-2 mb-0";
-  cartFeedbackEl.textContent = message;
-
-  if (!isError && showCartLink) {
-    const link = document.createElement("a");
-    link.href = "cart.html";
-    link.className = "text-decoration-underline ms-1";
-    link.textContent = "Xem giỏ hàng →";
-    cartFeedbackEl.appendChild(link);
-  }
-
-  cartFeedbackEl.hidden = !message;
-}
-
 function addBookToCart(book) {
-<<<<<<< Updated upstream
-  if (!book || !book.id) {
-    setCartFeedback("Chưa có thông tin sách để thêm vào giỏ hàng.", true);
-    return false;
-  }
-=======
   if (!book || !book.id) return;
->>>>>>> Stashed changes
 
   const defaultPrice =
     typeof API_CONFIG !== "undefined" && API_CONFIG.DEMO_PRICE !== undefined
@@ -122,21 +93,6 @@ function addBookToCart(book) {
     });
   }
 
-<<<<<<< Updated upstream
-  try {
-    writeCartToStorage(cart);
-    updateCartBadge();
-  } catch (_) {
-    setCartFeedback(
-      "Không thể lưu giỏ hàng. Hãy kiểm tra trình duyệt rồi thử lại.",
-      true
-    );
-    return false;
-  }
-
-  setCartFeedback(`Đã thêm "${book.title || "sách"}" vào giỏ hàng.`, false, true);
-  return true;
-=======
   writeCartToStorage(cart);
   updateCartBadge();
 
@@ -146,7 +102,6 @@ function addBookToCart(book) {
       `<a href="cart.html" class="text-decoration-underline ms-1">Xem giỏ hàng →</a>`;
     cartFeedbackEl.hidden = false;
   }
->>>>>>> Stashed changes
 }
 
 function renderBookDetail(book) {
