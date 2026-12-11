@@ -24,7 +24,10 @@
                 <a href="contact.html">Liên hệ</a>
                 <a href="faq.html">FAQ</a>
                 <a href="login.html">Đăng nhập</a>
-                <a class="cart-link" href="cart.html" aria-label="Giỏ hàng"><i class="fa-solid fa-cart-shopping"></i></a>
+                <a class="cart-link" href="cart.html" aria-label="Giỏ hàng">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-badge" class="badge rounded-pill text-bg-primary ms-1" hidden>0</span>
+                </a>
             </div>
         </div>
     </nav>
@@ -119,10 +122,11 @@
         </div>
     </footer>
 
-    <!-- Đúng thứ tự: config -> api -> home -->
+    <!-- Đúng thứ tự: config -> api -> home -> cart-badge -->
     <script src="assets/js/config.js" defer></script>
     <script src="assets/js/api.js" defer></script>
     <script src="assets/js/home.js" defer></script>
+    <script src="assets/js/cart-badge.js" defer></script>
 </body>
 
 </html>

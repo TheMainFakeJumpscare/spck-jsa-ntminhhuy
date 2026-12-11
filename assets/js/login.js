@@ -1,26 +1,90 @@
-if (localStorage.getItem("currentUser")) {
-  location.href = "./index.html";
-}
+"use strict";
 
-const form = document.querySelector("form");
+const USERS_KEY = "users";
+const CURRENT_USER_KEY = "currentUser";
+const AUTH_SESSION_KEY = "reading_books_auth_user_v1";
+
+const form = document.querySelector("#login-form") || document.querySelector("form");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
+const guestLoginPanel = document.getElementById("guest-login-panel");
+const loggedInPanel = document.getElementById("logged-in-panel");
+const loggedInEmailEl = document.getElementById("logged-in-email");
+const logoutBtn = document.getElementById("logout-btn");
+const navAuthLink = document.getElementById("nav-auth-link");
+const authStatusNote = document.getElementById("auth-status-note");
+
+function getCurrentUser() {
+  try {
+    const raw =
+      localStorage.getItem(CURRENT_USER_KEY) || localStorage.getItem(AUTH_SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function saveLoginSession(user) {
+  const payload = JSON.stringify(user);
+  localStorage.setItem(CURRENT_USER_KEY, payload);
+  localStorage.setItem(AUTH_SESSION_KEY, payload);
+}
+
+function clearLoginSession() {
+  localStorage.removeItem(CURRENT_USER_KEY);
+  localStorage.removeItem(AUTH_SESSION_KEY);
+}
+
+function syncLoginStateUI() {
+  const user = getCurrentUser();
+
+  if (navAuthLink) {
+    navAuthLink.textContent = user
+      ? user.username || user.name || user.email || "Tài khoản"
+      : "Đăng nhập";
+  }
+
+  if (user) {
+    if (guestLoginPanel) guestLoginPanel.hidden = true;
+    if (loggedInPanel) loggedInPanel.hidden = false;
+    if (loggedInEmailEl) {
+      loggedInEmailEl.textContent = user.email || user.username || "";
+    }
+    if (authStatusNote) {
+      authStatusNote.textContent = "Trạng thái: Đã đăng nhập (chế độ Login).";
+    }
+  } else {
+    if (guestLoginPanel) guestLoginPanel.hidden = false;
+    if (loggedInPanel) loggedInPanel.hidden = true;
+    if (authStatusNote) {
+      authStatusNote.textContent = "Trạng thái: Khách (chế độ Logout).";
+    }
+  }
+}
 
 function showMessage(text, type) {
   let loginMessage = document.getElementById("login-message");
 
-  // Nếu HTML chưa có thẻ #login-message thì tự động tạo ngay dưới nút Sign In
-  if (!loginMessage) {
-    loginMessage = document.createElement("label");
+  if (!loginMessage && form) {
+    loginMessage = document.createElement("p");
     loginMessage.id = "login-message";
+    loginMessage.setAttribute("role", "status");
+    loginMessage.setAttribute("aria-live", "polite");
     const submitBtn = form.querySelector("button[type='submit']");
-    submitBtn.insertAdjacentElement("afterend", loginMessage);
+    if (submitBtn) {
+      submitBtn.insertAdjacentElement("afterend", loginMessage);
+    } else {
+      form.appendChild(loginMessage);
+    }
   }
+
+  if (!loginMessage) return;
 
   loginMessage.textContent = text;
   loginMessage.className = `login-message ${type}`;
 
-  // Đảm bảo luôn hiển thị kể cả khi chưa cập nhật file login.css
   loginMessage.style.display = "block";
   loginMessage.style.marginTop = "0.85rem";
   loginMessage.style.padding = "0.65rem 0.9rem";
@@ -40,39 +104,62 @@ function showMessage(text, type) {
   }
 }
 
-// Ẩn thông báo khi gõ lại
+function hideMessage() {
+  const loginMessage = document.getElementById("login-message");
+  if (loginMessage) {
+    loginMessage.style.display = "none";
+    loginMessage.textContent = "";
+    loginMessage.className = "login-message mt-3 mb-0";
+  }
+}
+
 [emailInput, passwordInput].forEach((input) => {
   if (input) {
-    input.addEventListener("input", () => {
-      const loginMessage = document.getElementById("login-message");
-      if (loginMessage) {
-        loginMessage.style.display = "none";
-        loginMessage.textContent = "";
-      }
-    });
+    input.addEventListener("input", hideMessage);
   }
 });
+
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", () => {
+    clearLoginSession();
+    if (form) form.reset();
+    hideMessage();
+    syncLoginStateUI();
+  });
+}
 
 if (form) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    const usersRaw = localStorage.getItem("users");
-    if (!usersRaw) {
+    const emailVal = emailInput ? emailInput.value.trim().toLowerCase() : "";
+    const passwordVal = passwordInput ? passwordInput.value.trim() : "";
+
+    let users = [];
+    try {
+      const usersRaw = localStorage.getItem(USERS_KEY);
+      const parsed = usersRaw ? JSON.parse(usersRaw) : [];
+      users = Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      users = [];
+    }
+
+    if (users.length === 0) {
       showMessage("No user found", "error");
       return;
     }
 
-    const users = JSON.parse(usersRaw);
     const existingUser = users.find(
       (user) =>
-        user.email &&
-        user.email.toLowerCase() === emailInput.value.trim().toLowerCase() &&
-        user.password === passwordInput.value.trim()
+        user &&
+        typeof user.email === "string" &&
+        user.email.toLowerCase() === emailVal &&
+        user.password === passwordVal
     );
 
     if (existingUser) {
-      localStorage.setItem("currentUser", JSON.stringify(existingUser));
+      saveLoginSession(existingUser);
+      syncLoginStateUI();
       showMessage("Sign in successful!", "success");
 
       setTimeout(() => {
@@ -83,3 +170,5 @@ if (form) {
     }
   });
 }
+
+syncLoginStateUI();
